@@ -17,7 +17,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
   const { lang, setLang } = useLang();
   return (
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-(--line) bg-(--bar) px-4 text-sm backdrop-blur-md">
-      <a href="https://glasscube.uz" className="flex min-w-0 items-center gap-2">
+      <a href="/" className="flex min-w-0 items-center gap-2">
         <img src="/favicon.png" alt="" className="size-7 shrink-0" />
         <span className="truncate font-bold tracking-tight text-(--fg)">
           glasscube <span className="font-medium text-(--muted)">Stranger</span>
@@ -45,12 +45,10 @@ export function Cooked() {
     <p>
       {before}
       <a
-        href="https://github.com/nodiry"
-        target="_blank"
-        rel="noreferrer"
+        href="https://glasscube.uz"
         className="text-(--fg-2) underline underline-offset-4 hover:text-(--fg)"
       >
-        Nodiry
+        glasscube
       </a>
       {after}
     </p>

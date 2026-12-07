@@ -37,10 +37,31 @@ export interface Strings {
   p2title: string; p2detail: string;
   p3title: string; p3detail: string;
   p4title: string; p4detail: string;
+  // hero
+  heroBadge: string;
+  getStarted: string;
+  startTitle: string;
+  startDesc: string;
+  fact1: string;
+  fact2: string;
+  fact3: string;
+  fact4: string;
+  demoYou: string;
+  demoLive: string;
 }
 
 const T: Record<Lang, Strings> = {
   ko: {
+    heroBadge: "브라우저끼리 직접 연결되는 영상",
+    getStarted: "시작하기",
+    startTitle: "닉네임을 정하세요",
+    startDesc: "상대방에게 보이는 이름이에요. 가입은 필요 없어요.",
+    fact1: "계정 불필요",
+    fact2: "브라우저 간 직접 영상",
+    fact3: "언제든 다음 상대로",
+    fact4: "기록 없음",
+    demoYou: "나",
+    demoLive: "연결됨 · P2P",
     title: "안녕하세요, 낯선 분.",
     subtitleLine1: "무작위 영상 채팅. 계정 불필요. 기록 없음.",
     subtitleLine2: "그냥 대화.",
@@ -81,6 +102,16 @@ const T: Record<Lang, Strings> = {
     p4detail: "브라우저 간 직접 스트리밍. 서버는 더 이상 필요하지 않습니다.",
   },
   en: {
+    heroBadge: "Peer-to-peer video",
+    getStarted: "Get started",
+    startTitle: "Pick a nickname",
+    startDesc: "This is the name strangers see. No sign-up needed.",
+    fact1: "No account",
+    fact2: "Browser-to-browser video",
+    fact3: "Skip anytime with Next",
+    fact4: "No history kept",
+    demoYou: "You",
+    demoLive: "Live · P2P",
     title: "Hello, Stranger.",
     subtitleLine1: "Random video chat. No accounts. No history.",
     subtitleLine2: "Just a conversation.",
@@ -121,6 +152,16 @@ const T: Record<Lang, Strings> = {
     p4detail: "Browser-to-browser direct stream. Server steps aside.",
   },
   ru: {
+    heroBadge: "Видео напрямую между браузерами",
+    getStarted: "Начать",
+    startTitle: "Выберите псевдоним",
+    startDesc: "Это имя увидят собеседники. Регистрация не нужна.",
+    fact1: "Без аккаунта",
+    fact2: "Видео браузер-браузер",
+    fact3: "Пропуск кнопкой «Далее»",
+    fact4: "История не хранится",
+    demoYou: "Вы",
+    demoLive: "В эфире · P2P",
     title: "Привет, незнакомец.",
     subtitleLine1: "Случайный видеочат. Без аккаунта. Без истории.",
     subtitleLine2: "Просто разговор.",
@@ -161,6 +202,16 @@ const T: Record<Lang, Strings> = {
     p4detail: "Прямой стрим браузер–браузер. Сервер больше не нужен.",
   },
   uz: {
+    heroBadge: "Brauzerlar o'rtasida to'g'ridan-to'g'ri video",
+    getStarted: "Boshlash",
+    startTitle: "Taxallus tanlang",
+    startDesc: "Notanishlar shu ismni ko'radi. Ro'yxatdan o'tish shart emas.",
+    fact1: "Hisob kerak emas",
+    fact2: "Brauzerdan brauzerga video",
+    fact3: "Keyingisi bilan istalgan payt o'tkazing",
+    fact4: "Tarix saqlanmaydi",
+    demoYou: "Siz",
+    demoLive: "Jonli · P2P",
     title: "Salom, Begona.",
     subtitleLine1: "Tasodifiy video chat. Hisob kerak emas. Tarix yo'q.",
     subtitleLine2: "Faqat suhbat.",

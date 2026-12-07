@@ -210,7 +210,7 @@ export default function LandingScreen({ onJoin, nickTakenError }: Props) {
         </button>
       </TopBar>
 
-      <main className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-14 px-6 py-14 lg:grid-cols-2 lg:py-20">
+      <main className="relative z-10 mx-auto grid w-full grid-cols-1 [&>*]:min-w-0 max-w-6xl flex-1 items-center gap-14 px-6 py-14 lg:grid-cols-2 lg:py-20">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium" style={{ background: "rgba(124,58,237,0.12)", color: "#a78bfa", border: "1px solid rgba(124,58,237,0.25)" }}>
             <Video className="size-3.5" />

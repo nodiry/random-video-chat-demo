@@ -1,11 +1,4 @@
-export type Lang = "ko" | "en" | "ru" | "uz";
-
-export const LANG_CODES: Record<Lang, string> = {
-  ko: "KO",
-  en: "EN",
-  ru: "RU",
-  uz: "UZ",
-};
+import type { Lang } from "./lang";
 
 export interface Strings {
   // landing
@@ -25,7 +18,6 @@ export interface Strings {
   errorChars: string;
   errorNickTaken: string;
   // chat
-  chatBrand: string;
   leaveBtn: string;
   findSomeoneBtn: string;
   cancelBtn: string;
@@ -64,7 +56,6 @@ const T: Record<Lang, Strings> = {
     errorLong: "최대 20자까지 가능합니다.",
     errorChars: "영문, 숫자, _, - 만 사용 가능합니다.",
     errorNickTaken: "이미 사용 중인 닉네임입니다. 다른 이름을 선택하세요.",
-    chatBrand: "안녕하세요, 낯선 분.",
     leaveBtn: "나가기",
     findSomeoneBtn: "상대방 찾기",
     cancelBtn: "취소",
@@ -105,7 +96,6 @@ const T: Record<Lang, Strings> = {
     errorLong: "Max 20 characters.",
     errorChars: "Letters, numbers, _ and - only.",
     errorNickTaken: "That nickname is taken. Try another.",
-    chatBrand: "Hello, Stranger.",
     leaveBtn: "Leave",
     findSomeoneBtn: "Find Someone",
     cancelBtn: "Cancel",
@@ -146,7 +136,6 @@ const T: Record<Lang, Strings> = {
     errorLong: "Максимум 20 символов.",
     errorChars: "Только буквы, цифры, _ и -.",
     errorNickTaken: "Псевдоним занят. Выберите другой.",
-    chatBrand: "Привет, незнакомец.",
     leaveBtn: "Выйти",
     findSomeoneBtn: "Найти собеседника",
     cancelBtn: "Отмена",
@@ -187,7 +176,6 @@ const T: Record<Lang, Strings> = {
     errorLong: "Maksimal 20 ta belgi.",
     errorChars: "Faqat harflar, raqamlar, _ va -.",
     errorNickTaken: "Bu taxallus band. Boshqasini tanlang.",
-    chatBrand: "Salom, Begona.",
     leaveBtn: "Chiqish",
     findSomeoneBtn: "Kimnidir topish",
     cancelBtn: "Bekor qilish",

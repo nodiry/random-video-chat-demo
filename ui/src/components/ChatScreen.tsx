@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SkipForward, LogOut, Wifi, VideoOff, Users } from "lucide-react";
 import type { Socket } from "socket.io-client";
 import { useWebRTC } from "../hooks/webrtc";
-import { useLang, LangSwitcher } from "../lib/LanguageContext";
+import { useLang } from "../lib/LanguageContext";
+import { TopBar } from "./Brand";
 
 interface Props {
   socket: Socket | null;
@@ -28,31 +29,17 @@ export default function ChatScreen({ socket, nick, onLeave }: Props) {
   }, [remoteStream]);
 
   return (
-    <div className="h-full flex flex-col" style={{ background: "#05050a" }}>
-      {/* ── Header ──────────────────────────────────────────── */}
-      <header
-        className="flex items-center justify-between px-5 py-3 shrink-0"
-        style={{ background: "rgba(14,14,26,0.92)", borderBottom: "1px solid rgba(255,255,255,0.06)", backdropFilter: "blur(12px)" }}
-      >
-        <div className="flex items-center gap-2.5">
-          <span className="font-semibold text-white" style={{ fontSize: 15 }}>{t("chatBrand")}</span>
-          <span style={{ color: "#2e2e3a" }}>·</span>
-          <span style={{ color: "#5b5b72", fontSize: 13 }}>{nick}</span>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <LangSwitcher />
-          <button
-            onClick={onLeave}
-            className="flex items-center gap-1.5 font-medium transition-colors duration-150"
-            style={{ color: "#5b5b72", fontSize: 13 }}
-            onMouseEnter={e => (e.currentTarget.style.color = "#f87171")}
-            onMouseLeave={e => (e.currentTarget.style.color = "#5b5b72")}
-          >
-            <LogOut size={13} /> {t("leaveBtn")}
-          </button>
-        </div>
-      </header>
+    <div className="h-full flex flex-col" style={{ background: "var(--bg)" }}>
+      <TopBar>
+        <span className="hidden truncate px-2 sm:inline" style={{ color: "var(--muted)", maxWidth: 140 }}>{nick}</span>
+        <button
+          onClick={onLeave}
+          className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 font-medium transition-colors duration-150 hover:text-red-400"
+          style={{ color: "var(--muted)" }}
+        >
+          <LogOut size={14} /> <span className="hidden sm:inline">{t("leaveBtn")}</span>
+        </button>
+      </TopBar>
 
       {/* ── Video area ──────────────────────────────────────── */}
       <div className="flex-1 relative overflow-hidden bg-black min-h-0">
@@ -68,7 +55,7 @@ export default function ChatScreen({ socket, nick, onLeave }: Props) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               className="absolute inset-0 flex flex-col items-center justify-center gap-5"
-              style={{ background: "#08080f" }}
+              style={{ background: "var(--bg-2)" }}
             >
               {/* Camera denied */}
               {mediaError && (
@@ -76,8 +63,8 @@ export default function ChatScreen({ socket, nick, onLeave }: Props) {
                   <div className="w-16 h-16 rounded-2xl flex items-center justify-center" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)" }}>
                     <VideoOff size={28} style={{ color: "#f87171" }} />
                   </div>
-                  <p className="font-semibold text-white" style={{ fontSize: 16 }}>{t("cameraDeniedTitle")}</p>
-                  <p style={{ color: "#6b6b80", fontSize: 14 }}>{mediaError}</p>
+                  <p className="font-semibold text-(--fg)" style={{ fontSize: 16 }}>{t("cameraDeniedTitle")}</p>
+                  <p style={{ color: "var(--muted)", fontSize: 14 }}>{mediaError}</p>
                 </div>
               )}
 
@@ -89,12 +76,12 @@ export default function ChatScreen({ socket, nick, onLeave }: Props) {
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: 0.1 }}
                 >
-                  <div className="w-20 h-20 rounded-2xl flex items-center justify-center" style={{ background: "#0e0e1a", border: "1px solid rgba(255,255,255,0.07)" }}>
-                    <Users size={32} style={{ color: "#4b4b5e" }} />
+                  <div className="w-20 h-20 rounded-2xl flex items-center justify-center" style={{ background: "var(--surface)", border: "1px solid rgb(var(--ink) / 0.07)" }}>
+                    <Users size={32} style={{ color: "var(--muted-2)" }} />
                   </div>
                   <div>
-                    <p className="font-semibold text-white" style={{ fontSize: 16 }}>{t("readyTitle")}</p>
-                    <p className="mt-1" style={{ color: "#4b4b5e", fontSize: 14 }}>{t("readySubtitle")}</p>
+                    <p className="font-semibold text-(--fg)" style={{ fontSize: 16 }}>{t("readyTitle")}</p>
+                    <p className="mt-1" style={{ color: "var(--muted-2)", fontSize: 14 }}>{t("readySubtitle")}</p>
                   </div>
                 </motion.div>
               )}
@@ -111,8 +98,8 @@ export default function ChatScreen({ socket, nick, onLeave }: Props) {
                     <Wifi size={32} style={{ color: "#8b5cf6" }} />
                   </motion.div>
                   <div>
-                    <p className="font-semibold text-white" style={{ fontSize: 16 }}>{t("searchingTitle")}</p>
-                    <p className="mt-1" style={{ color: "#4b4b5e", fontSize: 14 }}>{t("searchingSubtitle")}</p>
+                    <p className="font-semibold text-(--fg)" style={{ fontSize: 16 }}>{t("searchingTitle")}</p>
+                    <p className="mt-1" style={{ color: "var(--muted-2)", fontSize: 14 }}>{t("searchingSubtitle")}</p>
                   </div>
                 </div>
               )}
@@ -126,7 +113,7 @@ export default function ChatScreen({ socket, nick, onLeave }: Props) {
                     className="w-10 h-10 rounded-full"
                     style={{ border: "2px solid rgba(139,92,246,0.2)", borderTopColor: "#8b5cf6" }}
                   />
-                  <p style={{ color: "#6b6b80", fontSize: 15 }}>
+                  <p style={{ color: "var(--muted)", fontSize: 15 }}>
                     {t("connectingText")} {partnerNick ?? ""}
                   </p>
                 </div>
@@ -166,7 +153,7 @@ export default function ChatScreen({ socket, nick, onLeave }: Props) {
       {/* ── Controls ────────────────────────────────────────── */}
       <div
         className="flex items-center justify-center gap-3 py-4 px-5 shrink-0"
-        style={{ background: "rgba(14,14,26,0.92)", borderTop: "1px solid rgba(255,255,255,0.06)", backdropFilter: "blur(12px)" }}
+        style={{ background: "var(--bar)", borderTop: "1px solid rgb(var(--ink) / 0.06)", backdropFilter: "blur(12px)" }}
       >
         {status === "idle" && !mediaError && (
           <button
@@ -184,9 +171,9 @@ export default function ChatScreen({ socket, nick, onLeave }: Props) {
           <button
             onClick={cancelSearch}
             className="flex items-center gap-2 rounded-xl font-medium transition-all duration-150"
-            style={{ padding: "10px 24px", background: "#0e0e1a", border: "1px solid rgba(255,255,255,0.08)", color: "#6b6b80", fontSize: 15 }}
+            style={{ padding: "10px 24px", background: "var(--surface)", border: "1px solid rgb(var(--ink) / 0.08)", color: "var(--muted)", fontSize: 15 }}
             onMouseEnter={e => { e.currentTarget.style.color = "#f87171"; e.currentTarget.style.borderColor = "rgba(239,68,68,0.3)"; }}
-            onMouseLeave={e => { e.currentTarget.style.color = "#6b6b80"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
+            onMouseLeave={e => { e.currentTarget.style.color = "var(--muted)"; e.currentTarget.style.borderColor = "rgb(var(--ink) / 0.08)"; }}
           >
             {t("cancelBtn")}
           </button>

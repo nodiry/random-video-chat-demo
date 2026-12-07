@@ -122,8 +122,8 @@ function NodeCircle({
   const isMatch   = state === "matched";
   const isStream  = state === "streaming";
 
-  const borderColor = isOffline ? "rgba(255,255,255,0.09)"
-    : isDim     ? "rgba(255,255,255,0.07)"
+  const borderColor = isOffline ? "rgb(var(--ink) / 0.09)"
+    : isDim     ? "rgb(var(--ink) / 0.07)"
     : phaseColor;
 
   return (
@@ -164,12 +164,19 @@ function NodeCircle({
       {/* main circle */}
       <motion.circle
         cx={cx} cy={cy} r={34}
-        fill="#0b0b18"
+        fill="var(--surface)"
         stroke={borderColor}
         strokeWidth={1.5}
-        animate={isMatch ? { fill: ["#0b0b18", "#1a0622", "#0b0b18"] } : undefined}
-        transition={isMatch ? { repeat: 2, duration: 0.35 } : undefined}
       />
+      {isMatch && (
+        <motion.circle
+          cx={cx} cy={cy} r={34}
+          fill="#ec4899"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: [0, 0.15, 0] }}
+          transition={{ repeat: 2, duration: 0.35 }}
+        />
+      )}
 
       {/* icon */}
       <text
@@ -185,7 +192,7 @@ function NodeCircle({
       <text
         x={cx} y={cy + 47}
         textAnchor="middle"
-        fill={isOffline ? "rgba(255,255,255,0.25)" : "rgba(255,255,255,0.88)"}
+        fill={isOffline ? "rgb(var(--ink) / 0.25)" : "rgb(var(--ink) / 0.88)"}
         style={{ fontSize: 11, fontWeight: 700, fontFamily: "system-ui,sans-serif" }}
       >
         {label}
@@ -193,7 +200,7 @@ function NodeCircle({
       <text
         x={cx} y={cy + 60}
         textAnchor="middle"
-        fill="rgba(255,255,255,0.28)"
+        fill="rgb(var(--ink) / 0.28)"
         style={{ fontSize: 9, fontFamily: "system-ui,sans-serif" }}
       >
         {sublabel}
@@ -209,7 +216,7 @@ function ConnLine({ lineKey, active, color }: { lineKey: "AS" | "SB"; active: bo
       {/* static base track */}
       <line
         x1={x1} y1={y} x2={x2} y2={y}
-        stroke="rgba(255,255,255,0.08)"
+        stroke="rgb(var(--ink) / 0.08)"
         strokeWidth={2}
         strokeDasharray="4 5"
       />
@@ -354,7 +361,7 @@ function Diagram({ phase, phaseKey }: { phase: Phase; phaseKey: number }) {
             <stop offset="100%" stopColor="transparent" stopOpacity={0} />
           </radialGradient>
           <pattern id="dotgrid" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="0.8" fill="rgba(255,255,255,0.05)" />
+            <circle cx="1" cy="1" r="0.8" fill="rgb(var(--ink) / 0.05)" />
           </pattern>
         </defs>
 
@@ -420,23 +427,23 @@ export default function HowItWorksModal({ onClose }: { onClose: () => void }) {
           transition={{ type: "spring", stiffness: 300, damping: 28 }}
           onClick={e => e.stopPropagation()}
           className="w-full max-w-lg rounded-2xl overflow-hidden"
-          style={{ background: "#08080f", border: "1px solid rgba(255,255,255,0.07)" }}
+          style={{ background: "var(--bg-2)", border: "1px solid rgb(var(--ink) / 0.07)" }}
         >
           {/* ── header ── */}
           <div
             className="flex items-center justify-between px-5 pt-4 pb-3"
-            style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}
+            style={{ borderBottom: "1px solid rgb(var(--ink) / 0.05)" }}
           >
             <div>
-              <p className="font-semibold text-white" style={{ fontSize: 15 }}>{t("modalTitle")}</p>
-              <p className="mt-0.5" style={{ color: "#4b4b60", fontSize: 13 }}>{t("modalSubtitle")}</p>
+              <p className="font-semibold text-(--fg)" style={{ fontSize: 15 }}>{t("modalTitle")}</p>
+              <p className="mt-0.5" style={{ color: "var(--muted-2)", fontSize: 13 }}>{t("modalSubtitle")}</p>
             </div>
             <button
               onClick={onClose}
               className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
-              style={{ color: "#5b5b70" }}
-              onMouseEnter={e => (e.currentTarget.style.color = "#f1f1f5")}
-              onMouseLeave={e => (e.currentTarget.style.color = "#5b5b70")}
+              style={{ color: "var(--muted)" }}
+              onMouseEnter={e => (e.currentTarget.style.color = "var(--fg)")}
+              onMouseLeave={e => (e.currentTarget.style.color = "var(--muted)")}
             >
               <X size={15} />
             </button>
@@ -477,7 +484,7 @@ export default function HowItWorksModal({ onClose }: { onClose: () => void }) {
                     />
                   </motion.div>
                 </div>
-                <p className="leading-relaxed" style={{ color: "#6b6b80", fontSize: 13 }}>
+                <p className="leading-relaxed" style={{ color: "var(--muted)", fontSize: 13 }}>
                   {phaseDetail}
                 </p>
               </motion.div>
@@ -487,7 +494,7 @@ export default function HowItWorksModal({ onClose }: { onClose: () => void }) {
           {/* ── phase dots ── */}
           <div
             className="flex items-center justify-between px-5 py-3"
-            style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
+            style={{ borderTop: "1px solid rgb(var(--ink) / 0.05)" }}
           >
             <div className="flex items-center gap-2">
               {PHASES.map((_p, i) => (
@@ -498,12 +505,12 @@ export default function HowItWorksModal({ onClose }: { onClose: () => void }) {
                   style={{
                     width: i === phase ? 20 : 6,
                     height: 6,
-                    background: i === phase ? current.color : "rgba(255,255,255,0.15)",
+                    background: i === phase ? current.color : "rgb(var(--ink) / 0.15)",
                   }}
                 />
               ))}
             </div>
-            <p style={{ color: "#2e2e40", fontSize: 12 }}>
+            <p style={{ color: "var(--faint)", fontSize: 12 }}>
               {phase + 1} / {PHASES.length}
             </p>
           </div>

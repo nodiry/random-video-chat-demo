@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, HelpCircle, Share2 } from "lucide-react";
+import { HelpCircle, Share2 } from "lucide-react";
 import HowItWorksModal from "./HowItWorksModal";
-import { useLang, LangSwitcher } from "../lib/LanguageContext";
+import { useLang } from "../lib/LanguageContext";
+import { Cooked, navLink, TopBar } from "./Brand";
 
 interface Props {
   onJoin: (nick: string, did: string) => void;
@@ -45,8 +46,8 @@ export default function LandingScreen({ onJoin, nickTakenError }: Props) {
 
   return (
     <div
-      className="h-full flex flex-col items-center justify-center relative overflow-hidden p-6"
-      style={{ background: "#05050a" }}
+      className="min-h-full flex flex-col relative overflow-hidden"
+      style={{ background: "var(--bg)" }}
     >
       {/* Ambient blobs */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -55,79 +56,20 @@ export default function LandingScreen({ onJoin, nickTakenError }: Props) {
         <div className="absolute rounded-full" style={{ width: 380, height: 380, bottom: "-12%", right: "-6%", background: "radial-gradient(circle,rgba(139,92,246,0.04) 0%,transparent 70%)" }} />
       </div>
 
-      {/* ── Top nav ──────────────────────────────────────────── */}
-      <nav className="absolute top-0 left-0 right-0 flex items-center justify-between px-6 py-4 z-10">
-        {/* Brand */}
-        <a
-          href="https://glasscube.uz"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 font-semibold transition-colors duration-150"
-          style={{ color: "#9b9bb5", fontSize: 14 }}
-          onMouseEnter={e => (e.currentTarget.style.color = "#e2e2f0")}
-          onMouseLeave={e => (e.currentTarget.style.color = "#9b9bb5")}
-        >
-          glasscube.uz <ExternalLink size={12} />
-        </a>
-
-        {/* Right: lang switcher + divider + actions */}
-        <div className="flex items-center gap-3">
-          <LangSwitcher />
-
-          <div style={{ width: 1, height: 16, background: "rgba(255,255,255,0.1)", flexShrink: 0 }} />
-
-          {/* Share */}
-          <div className="relative">
-            <button
-              onClick={handleShare}
-              className="flex items-center gap-1.5 font-medium transition-colors duration-150"
-              style={{ color: "#9b9bb5", fontSize: 14 }}
-              onMouseEnter={e => (e.currentTarget.style.color = "#e2e2f0")}
-              onMouseLeave={e => (e.currentTarget.style.color = "#9b9bb5")}
-            >
-              <Share2 size={13} />
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={shared ? "copied" : "share"}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  {shared ? t("copied") : t("shareNav")}
-                </motion.span>
-              </AnimatePresence>
-            </button>
-          </div>
-
-          {/* GitHub */}
-          <a
-            href="https://github.com/glasscubeio/random-video-chat-demo"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 font-medium transition-colors duration-150"
-            style={{ color: "#9b9bb5", fontSize: 14 }}
-            onMouseEnter={e => (e.currentTarget.style.color = "#e2e2f0")}
-            onMouseLeave={e => (e.currentTarget.style.color = "#9b9bb5")}
-          >
-            <ExternalLink size={12} /> GitHub
-          </a>
-
-          {/* How it works */}
-          <button
-            onClick={() => setShowModal(true)}
-            className="flex items-center gap-1.5 font-medium transition-colors duration-150"
-            style={{ color: "#9b9bb5", fontSize: 14 }}
-            onMouseEnter={e => (e.currentTarget.style.color = "#e2e2f0")}
-            onMouseLeave={e => (e.currentTarget.style.color = "#9b9bb5")}
-          >
-            <HelpCircle size={13} /> {t("howItWorksNav")}
-          </button>
-        </div>
-      </nav>
+      <TopBar>
+        <button onClick={handleShare} className={navLink}>
+          <Share2 size={14} />
+          <span className="hidden sm:inline">{shared ? t("copied") : t("shareNav")}</span>
+        </button>
+        <button onClick={() => setShowModal(true)} className={navLink}>
+          <HelpCircle size={14} />
+          <span className="hidden sm:inline">{t("howItWorksNav")}</span>
+        </button>
+      </TopBar>
 
       {/* ── Main content ──────────────────────────────────────── */}
-      <div className="relative z-10 w-full max-w-sm flex flex-col items-center gap-8">
+      <main className="relative z-10 flex flex-1 items-center justify-center p-6">
+      <div className="w-full max-w-sm flex flex-col items-center gap-8">
         {/* Heading */}
         <motion.div
           className="text-center"
@@ -135,7 +77,7 @@ export default function LandingScreen({ onJoin, nickTakenError }: Props) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
         >
-          <h1 className="font-bold tracking-tight text-white" style={{ fontSize: "clamp(2.4rem,6vw,3.2rem)", lineHeight: 1.15 }}>
+          <h1 className="font-bold tracking-tight text-(--fg)" style={{ fontSize: "clamp(2.4rem,6vw,3.2rem)", lineHeight: 1.15 }}>
             {t("title").split(",")[0]},
             <br />
             <span style={{ backgroundImage: "linear-gradient(135deg,#a78bfa 0%,#7c3aed 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
@@ -144,7 +86,7 @@ export default function LandingScreen({ onJoin, nickTakenError }: Props) {
           </h1>
           <motion.p
             className="mt-3 leading-relaxed"
-            style={{ color: "#6b6b80", fontSize: 15 }}
+            style={{ color: "var(--muted)", fontSize: 15 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
@@ -158,18 +100,18 @@ export default function LandingScreen({ onJoin, nickTakenError }: Props) {
         {/* Card */}
         <motion.div
           className="w-full rounded-2xl p-5 space-y-3"
-          style={{ background: "#0e0e1a", border: "1px solid rgba(255,255,255,0.07)" }}
+          style={{ background: "var(--surface)", border: "1px solid rgb(var(--ink) / 0.07)" }}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.5, ease: "easeOut" }}
         >
           <div>
-            <label className="font-semibold uppercase tracking-widest" style={{ color: "#4b4b5e", fontSize: 11 }}>
+            <label className="font-semibold uppercase tracking-widest" style={{ color: "var(--muted-2)", fontSize: 11 }}>
               {t("nicknameLabel")}
             </label>
             <input
-              className="w-full mt-2 rounded-xl px-4 py-3 text-white placeholder:text-zinc-600 outline-none transition-all duration-150"
-              style={{ background: "#08080f", border: "1px solid rgba(255,255,255,0.07)", fontSize: 15 }}
+              className="w-full mt-2 rounded-xl px-4 py-3 text-(--fg) placeholder:text-(--muted-2) outline-none transition-all duration-150"
+              style={{ background: "var(--bg-2)", border: "1px solid rgb(var(--ink) / 0.07)", fontSize: 15 }}
               placeholder={t("nicknamePlaceholder")}
               value={nick}
               maxLength={20}
@@ -177,7 +119,7 @@ export default function LandingScreen({ onJoin, nickTakenError }: Props) {
               onChange={e => { setNick(e.target.value); setError(""); }}
               onKeyDown={e => e.key === "Enter" && handleJoin()}
               onFocus={e => (e.currentTarget.style.borderColor = "rgba(124,58,237,0.5)")}
-              onBlur={e => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)")}
+              onBlur={e => (e.currentTarget.style.borderColor = "rgb(var(--ink) / 0.07)")}
             />
             <AnimatePresence>
               {error && (
@@ -207,7 +149,7 @@ export default function LandingScreen({ onJoin, nickTakenError }: Props) {
 
         <motion.p
           className="text-center"
-          style={{ color: "#2e2e3a", fontSize: 13 }}
+          style={{ color: "var(--muted-2)", fontSize: 13 }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
@@ -215,6 +157,11 @@ export default function LandingScreen({ onJoin, nickTakenError }: Props) {
           {t("cameraNote")}
         </motion.p>
       </div>
+      </main>
+
+      <footer className="relative z-10 px-6 py-5 text-center text-xs" style={{ color: "var(--muted)" }}>
+        <Cooked />
+      </footer>
 
       <AnimatePresence>
         {showModal && <HowItWorksModal onClose={() => setShowModal(false)} />}

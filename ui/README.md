@@ -17,7 +17,7 @@ bun build               # production build → dist/
 
 | Variable       | Default                    | Description                |
 | -------------- | -------------------------- | -------------------------- |
-| `VITE_API_URL` | `https://wsv.glasscube.uz` | Socket.IO signaling server |
+| `VITE_API_URL` | `http://localhost:8888` | Socket.IO signaling server |
 
 ## Structure
 

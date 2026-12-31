@@ -53,7 +53,7 @@ Listens on `PORT` env variable (default `8888`).
 Each socket connection must include `nick` and `did` in the handshake auth:
 
 ```ts
-io("https://wsv.glasscube.uz", {
+io("http://localhost:8888", {
   auth: { nick: "alice", did: "some-uuid-v4" },
 })
 ```

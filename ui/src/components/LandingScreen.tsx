@@ -177,7 +177,7 @@ export default function LandingScreen({ onJoin, nickTakenError }: Props) {
   ];
 
   async function handleShare() {
-    const url = "https://stranger.glasscube.uz";
+    const url = location.origin;
     try {
       if (navigator.share) {
         await navigator.share({ title: t("title"), url });

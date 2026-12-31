@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useLang } from "../lib/LanguageContext";
 import { COOKED } from "../lib/kitchen";
 import { LangMenu } from "./LangMenu";
+import { APP, COMPANY, COMPANY_URL, LOGO, REPO } from "../brand";
 
 const Github = ({ size }: { size: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -9,7 +10,6 @@ const Github = ({ size }: { size: number }) => (
   </svg>
 );
 
-const REPO = "https://github.com/nodiry/random-video-chat-demo";
 export const navLink =
   "flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-(--fg-2) transition-colors hover:bg-(--ink-5) hover:text-(--fg)";
 
@@ -18,21 +18,31 @@ export function TopBar({ children }: { children?: ReactNode }) {
   return (
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-(--line) bg-(--bar) px-4 text-sm backdrop-blur-md">
       <a href="/" className="flex min-w-0 items-center gap-2">
-        <img src="/favicon.png" alt="" className="size-7 shrink-0" />
+        <img src={LOGO} alt="" className="size-7 shrink-0" />
         <span className="truncate font-bold tracking-tight text-(--fg)">
-          glasscube <span className="font-medium text-(--muted)">Stranger</span>
+          {COMPANY ? (
+            <>
+              {COMPANY} <span className="font-medium text-(--muted)">{APP}</span>
+            </>
+          ) : (
+            APP
+          )}
         </span>
       </a>
       <nav className="flex shrink-0 items-center">
         {children}
         <LangMenu lang={lang} setLang={setLang} />
-        <a href={REPO} target="_blank" rel="noreferrer" className={navLink}>
-          <Github size={15} />
-          <span className="hidden sm:inline">GitHub</span>
-        </a>
-        <a href="https://glasscube.uz" className={navLink}>
-          glasscube.uz
-        </a>
+        {REPO && (
+          <a href={REPO} target="_blank" rel="noreferrer" className={navLink}>
+            <Github size={15} />
+            <span className="hidden sm:inline">GitHub</span>
+          </a>
+        )}
+        {COMPANY_URL && (
+          <a href={COMPANY_URL} className={navLink}>
+            {new URL(COMPANY_URL).host}
+          </a>
+        )}
       </nav>
     </header>
   );
@@ -41,15 +51,17 @@ export function TopBar({ children }: { children?: ReactNode }) {
 export function Cooked() {
   const { lang } = useLang();
   const [before, after] = COOKED[lang];
+  if (!COMPANY) return null;
   return (
     <p>
       {before}
-      <a
-        href="https://glasscube.uz"
-        className="text-(--fg-2) underline underline-offset-4 hover:text-(--fg)"
-      >
-        glasscube
-      </a>
+      {COMPANY_URL ? (
+        <a href={COMPANY_URL} className="text-(--fg-2) underline underline-offset-4 hover:text-(--fg)">
+          {COMPANY}
+        </a>
+      ) : (
+        COMPANY
+      )}
       {after}
     </p>
   );

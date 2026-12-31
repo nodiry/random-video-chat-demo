@@ -3,7 +3,7 @@
 > Anonymous random video chat — a portfolio demonstrator by [glasscube.uz](https://glasscube.uz)
 
 Live at **[stranger.glasscube.uz](https://stranger.glasscube.uz)**  
-Source: [github.com/glasscubeio/random-video-chat-demo](https://github.com/glasscubeio/random-video-chat-demo)
+Source: [github.com/nodiry/random-video-chat-demo](https://github.com/nodiry/random-video-chat-demo)
 
 ---
 
@@ -73,6 +73,26 @@ bun install
 cp .env.example .env   # set VITE_API_URL=http://localhost:8888
 bun dev
 ```
+
+## Make it yours
+
+1. Clone it and copy `ui/.env.example` to `ui/.env`. On Vercel, add the same names in the project settings.
+2. Fill in the values. They are read at build time, so rebuild after a change:
+
+| Variable | What it changes |
+|---|---|
+| `VITE_API_URL` | Address of your API |
+| `VITE_APP_NAME` | Product name, in the header and the page title |
+| `VITE_COMPANY_NAME` | Name before the product name and in the footer. Empty hides the footer |
+| `VITE_COMPANY_URL` | Link to your main site. Empty hides it |
+| `VITE_REPO_URL` | GitHub link in the header. Empty hides it |
+| `VITE_LOGO_URL` | Logo and tab icon. Empty uses `ui/public/logo.svg` |
+| `VITE_SITE_URL` | Public address of the UI, for search engines and link previews |
+| `VITE_ANALYTICS_URL` | Address of an analytics script. Empty loads nothing |
+
+In `api/.env`, `ORIGINS` is the list of UI addresses that may connect.
+
+`cd ui && bun run check:brand` builds the app as "Acme" and fails if the original brand is still in it.
 
 ## Deployment
 

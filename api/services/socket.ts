@@ -14,7 +14,7 @@ const socketToNick = new Map<string, string>();
 export function initSocket(server: HttpServer) {
   io = new Server(server, {
     cors: {
-      origin: ["https://stranger.glasscube.uz", "http://localhost:5173"],
+      origin: (process.env.ORIGINS || "http://localhost:5173").split(","),
       methods: ["GET", "POST"],
       credentials: true,
     },
